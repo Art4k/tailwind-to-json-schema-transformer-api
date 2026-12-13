@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind-to-JSON Schema Transformer API — Design Tokens &amp; Non-Custodial USDC Billing</title>
+    <meta
+      name="description"
+      content="Instantly parse HTML/JSX snippets with Tailwind CSS classes into W3C DTCG design-system JSON tokens, CSS custom properties, and JSON Schema 2020-12. Edge-cached API with non-custodial L2 micro-USDC pay-per-request keys."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <div class="brand">
+          <span class="brand-dot">{}</span>
+          <span>Tailwind-to-JSON Schema API</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#playground">Playground</a>
+          <a href="#pricing">Micro-USDC Keys</a>
+          <a href="#api-docs">API Docs</a>
+          <a href="#compliance">EU / LT Compliance</a>
+          <a href="./openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="badge emerald">v1.0.0 &bull; Static Edge Cacheable &bull; Zero-Custody L2 USDC</div>
+        <h1>Parse Tailwind HTML into <span>Design-System JSON &amp; Schema</span></h1>
+        <p>
+          A fast developer utility API that extracts W3C DTCG tokens, normalized color/spacing/typography maps,
+          CSS custom properties, and JSON Schema Draft 2020-12 from any HTML or JSX snippet.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#playground">Try Live Transformer</a>
+          <a class="btn" href="#pricing">Mint Pay-Per-Request API Key</a>
+          <a class="btn" href="./openapi.json" target="_blank" rel="noopener">Download OpenAPI Spec</a>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE PLAYGROUND -->
+      <section id="playground">
+        <div class="section-header">
+          <div>
+            <h2>Live Tailwind-to-JSON Transformer Studio</h2>
+            <p>Powered directly by the same TypeScript engine running on the API — paste HTML, JSX, or raw Tailwind classes.</p>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn btn-sm" data-preset="card">Pricing Card</button>
+            <button class="btn btn-sm" data-preset="hero">Hero CTA</button>
+            <button class="btn btn-sm" data-preset="navbar">Glass Navbar</button>
+            <button class="btn btn-sm" data-preset="alert">Alert Banner</button>
+          </div>
+        </div>
+
+        <div class="playground-grid">
+          <div class="panel">
+            <div class="panel-toolbar">
+              <strong style="font-size:0.86rem;">HTML / JSX Input</strong>
+              <span class="badge">Supports class="" &amp; className=""</span>
+            </div>
+            <textarea id="html-input" spellcheck="false" aria-label="HTML or JSX snippet with Tailwind classes"></textarea>
+            <div id="stats-bar" class="stats-bar"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-toolbar">
+              <div class="toolbar-group">
+                <button class="tab-btn active" data-tab="tokens">Design Tokens</button>
+                <button class="tab-btn" data-tab="dtcg">W3C DTCG</button>
+                <button class="tab-btn" data-tab="schema">JSON Schema</button>
+                <button class="tab-btn" data-tab="css">CSS Vars</button>
+                <button class="tab-btn" data-tab="ast">AST</button>
+              </div>
+              <div class="toolbar-group">
+                <button id="copy-output-btn" class="btn btn-sm">Copy</button>
+                <button id="download-output-btn" class="btn btn-sm">Download</button>
+              </div>
+            </div>
+            <pre id="json-output"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- NON-CUSTODIAL MICRO-USDC BILLING -->
+      <section id="pricing">
+        <div class="section-header">
+          <div>
+            <h2>Non-Custodial Micro-USDC Pay-Per-Request API Keys</h2>
+            <p>No subscriptions, no credit cards, no custody. Send micro-USDC on Base, Polygon, Arbitrum, Optimism, or Ethereum and verify on-chain.</p>
+          </div>
+          <span class="badge emerald">Receive-Only Address &bull; Direct RPC Receipt Verification</span>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="tier-card">
+            <strong>Developer Free</strong>
+            <div class="tier-price">0 USDC</div>
+            <div class="tier-sub">25 req / hour / IP</div>
+            <p class="tier-desc">Instant API access without signup + unlimited client-side studio parsing.</p>
+          </div>
+          <div class="tier-card">
+            <strong>Micro Pack</strong>
+            <div class="tier-price">0.50 USDC</div>
+            <div class="tier-sub">1,000 requests ($0.0005/req)</div>
+            <p class="tier-desc">Great for indie tools, Figma plugins, and CI token extraction workflows.</p>
+          </div>
+          <div class="tier-card featured">
+            <strong>Pro Pack (Recommended)</strong>
+            <div class="tier-price">2.00 USDC</div>
+            <div class="tier-sub">10,000 requests ($0.0002/req)</div>
+            <p class="tier-desc">Best value for multi-repo design-system audits and component libraries.</p>
+          </div>
+          <div class="tier-card">
+            <strong>Scale Pack</strong>
+            <div class="tier-price">5.00 USDC</div>
+            <div class="tier-sub">50,000 requests ($0.0001/req)</div>
+            <p class="tier-desc">High-throughput batch parsing for AI UI agents and SaaS platforms.</p>
+          </div>
+        </div>
+
+        <div class="billing-grid">
+          <div class="panel">
+            <div class="panel-toolbar">
+              <strong>Step 1 — Send USDC to Receive-Only Payout Address</strong>
+              <span class="badge">Min: 0.10 USDC</span>
+            </div>
+            <div class="card-body">
+              <div class="field">
+                <label>Owner Public Payout Address (Base / Polygon / Arbitrum / Optimism / Ethereum)</label>
+                <div class="address-row">
+                  <code id="payout-address" class="mono">0xd7e0DB9790F1018B53c497CDF82b09B35C74D767</code>
+                  <button id="copy-payout-btn" type="button" class="btn btn-sm">Copy</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="chain-select">Select L2 / L1 Network</label>
+                <select id="chain-select">
+                  <option value="base" selected>Base Mainnet (L2) — Recommended (&lt; $0.005 gas)</option>
+                  <option value="polygon">Polygon PoS (&lt; $0.01 gas)</option>
+                  <option value="arbitrum">Arbitrum One (L2)</option>
+                  <option value="optimism">OP Mainnet (L2)</option>
+                  <option value="ethereum">Ethereum Mainnet</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="tier-select">Select Credit Pack</label>
+                <select id="tier-select">
+                  <option value="micro">Micro Pack — 0.50 USDC (1,000 requests)</option>
+                  <option value="pro" selected>Pro Pack — 2.00 USDC (10,000 requests)</option>
+                  <option value="scale">Scale Pack — 5.00 USDC (50,000 requests)</option>
+                </select>
+              </div>
+
+              <div id="chain-contract-meta" class="meta-box"></div>
+
+              <div class="field">
+                <label for="eip681-uri">EIP-681 Wallet Payment URI</label>
+                <div class="address-row">
+                  <input id="eip681-uri" class="input" readonly style="border:none;padding:2px;" />
+                  <button id="copy-eip-btn" type="button" class="btn btn-sm">Copy URI</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-toolbar">
+              <strong>Step 2 — Verify On-Chain Receipt &amp; Claim API Key</strong>
+              <span class="badge emerald">eth_getTransactionReceipt</span>
+            </div>
+            <div class="card-body">
+              <form id="verify-tx-form">
+                <div class="field">
+                  <label for="tx-hash-input">Transaction Hash (0x...)</label>
+                  <input
+                    id="tx-hash-input"
+                    class="input"
+                    type="text"
+                    required
+                    placeholder="0x1234abcd... (66 chars)"
+                  />
+                </div>
+                <div class="field">
+                  <label for="api-base-input">Optional Deployed API Endpoint (leave empty for direct RPC / local server)</label>
+                  <input
+                    id="api-base-input"
+                    class="input"
+                    type="url"
+                    placeholder="https://your-deployment.vercel.app"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">
+                  Verify USDC Transfer &amp; Claim API Key
+                </button>
+              </form>
+              <div id="verify-result" class="verify-box">Paste a confirmed USDC transaction hash to verify ERC-20 Transfer logs directly against public JSON-RPC and mint your API key.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- API DOCUMENTATION -->
+      <section id="api-docs">
+        <div class="section-header">
+          <div>
+            <h2>Developer API Quickstart</h2>
+            <p>Drop-in REST endpoints with deterministic SHA/FNV ETags and CDN edge caching headers.</p>
+          </div>
+        </div>
+
+        <div class="docs-grid">
+          <div class="panel">
+            <div class="panel-toolbar">
+              <strong>POST /api/v1/transform</strong>
+              <span class="badge">JSON &amp; Schema Extraction</span>
+            </div>
+            <pre class="code-block">curl -X POST https://your-api.vercel.app/api/v1/transform \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: twjson_live_YOUR_KEY" \
+  -d '{
+    "html": "&lt;button class=\"px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold shadow-lg\"&gt;Ship&lt;/button&gt;",
+    "format": "full",
+    "schemaTitle": "ButtonDesignTokens"
+  }'</pre>
+          </div>
+
+          <div class="panel">
+            <div class="panel-toolbar">
+              <strong>POST /api/v1/keys/claim</strong>
+              <span class="badge emerald">Non-Custodial USDC Key Mint</span>
+            </div>
+            <pre class="code-block">curl -X POST https://your-api.vercel.app/api/v1/keys/claim \
+  -H "Content-Type: application/json" \
+  -d '{
+    "chain": "base",
+    "txHash": "0xYOUR_CONFIRMED_USDC_TX_HASH"
+  }'
+
+# Check remaining balance anytime:
+curl -H "X-API-Key: twjson_live_YOUR_KEY" \
+  https://your-api.vercel.app/api/v1/keys/status</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- EU / LITHUANIA COMPLIANCE -->
+      <section id="compliance">
+        <div class="section-header">
+          <div>
+            <h2>EU &amp; Lithuanian Regulatory Compliance</h2>
+            <p>Built for €0-capital, privacy-first operation under EU GDPR and Lithuanian tax/e-commerce frameworks.</p>
+          </div>
+        </div>
+
+        <div class="compliance-box">
+          <div>
+            <h3>GDPR &amp; Zero-PII Architecture</h3>
+            <p>
+              Zero tracking cookies, zero analytics pixels, and zero personal data collection.
+              The API processes HTML snippets statelessly in memory and stores only SHA-256 hashes of issued API keys
+              and public on-chain transaction hashes for replay protection.
+            </p>
+          </div>
+          <div>
+            <h3>Non-Custodial Settlement (MiCA-Friendly)</h3>
+            <p>
+              The service never holds user funds, private keys, or seed phrases. Payments settle directly peer-to-peer
+              in USDC on public EVM networks to the operator's receive-only wallet address.
+            </p>
+          </div>
+          <div>
+            <h3>Lithuanian IV / EU VAT Transparency</h3>
+            <p>
+              Designed for Lithuanian Individual Activity (<em>Individuali veikla</em>) or EU micro-enterprise reporting
+              with deterministic on-chain USDC receipt audit trails (tx hash, block number, EUR spot reference at receipt time).
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>Tailwind-to-JSON Schema Transformer API &bull; MIT License &bull; €0-Capital Micro-SaaS</div>
+        <div class="mono">USDC Payout: 0xd7e0DB9790F1018B53c497CDF82b09B35C74D767</div>
+      </div>
+    </footer>
+
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>

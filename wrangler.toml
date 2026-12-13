@@ -1,0 +1,18 @@
+name = "tailwind-to-json-schema-transformer-api"
+main = "src/worker.ts"
+compatibility_date = "2025-05-01"
+workers_dev = true
+
+[assets]
+directory = "./docs"
+binding = "ASSETS"
+
+[vars]
+PAYOUT_ADDRESS = "0xd7e0DB9790F1018B53c497CDF82b09B35C74D767"
+
+# Optional persistent KV store for API keys & txHash replay protection across edge PoPs:
+# 1. Create namespace: npx wrangler kv namespace create KEYS_KV
+# 2. Uncomment and paste the generated id below:
+# [[kv_namespaces]]
+# binding = "KEYS_KV"
+# id = "REPLACE_WITH_KV_NAMESPACE_ID"

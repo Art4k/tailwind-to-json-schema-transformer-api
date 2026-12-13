@@ -1,0 +1,39 @@
+{
+  "name": "tailwind-to-json-schema-transformer-api",
+  "version": "1.0.0",
+  "description": "Developer utility API & interactive studio that parses HTML/JSX snippets with Tailwind CSS classes into clean W3C Design-System JSON tokens and JSON Schema, with non-custodial L2 micro-USDC pay-per-request monetization.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build:ts": "tsc -p tsconfig.json",
+    "build:web": "node scripts/build-web.mjs",
+    "build": "npm run build:ts && npm run build:web",
+    "start": "node dist/server.js",
+    "dev": "npm run build && node dist/server.js",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "deploy:cf": "npm run build && npx wrangler deploy"
+  },
+  "keywords": [
+    "tailwind",
+    "tailwindcss",
+    "design-tokens",
+    "json-schema",
+    "dtcg",
+    "api",
+    "micro-saas",
+    "usdc",
+    "base",
+    "polygon"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
